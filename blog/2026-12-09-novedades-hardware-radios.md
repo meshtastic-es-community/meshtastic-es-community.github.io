@@ -38,7 +38,7 @@ En este artículo te contamos **qué módulos consideramos ya obsoletos para nod
 | Estado | Módulo | Chip | Recomendación |
 | :--- | :--- | :--- | :--- |
 | 🔴 **No recomendado** | **Heltec V3 y V4** | SX1262 | Mismos problemas del HT-RA62 y mayor consumo |
-| 🟢 **Recomendado** | **RAK 1W (Kit RAK-3401=** | SX1262 + PA/LNA + filtro SAW | Menor consumo que los DIY E22P, aunque mayor precio, recomendable usar con un MPPT distinto del que incorpora. |
+| 🟡 **Transición** | **RAK 1W (Kit RAK-3401)** | SX1262 + PA/LNA + filtro SAW | Menor consumo que los DIY E22P, aunque mayor precio, recomendable usar con un MPPT distinto del que incorpora. |
 
 
 ---
@@ -57,12 +57,12 @@ Si ya lo tienes instalado y funciona, no hace falta correr a cambiarlo, pero **n
 
 ### Módulos SX127X (SX1276 / SX1278)
 
-Los SX127X (RA-01, RA-02, RFM95, las placas antiguas tipo T-Beam/TTGO v1…) son la **primera generación** de chips LoRa y deberían considerarse **obsoletos** para cualquier nodo de infraestructura:
+Los SX127X (RA-01, RA-02, RFM95, las placas antiguas tipo T-Beam/TTGO v1…) son la **primera generación** de chips LoRa y deberían considerarse **obsoletos** para cualquier nodo de infraestructura y/o solar:
 
 * **Mayor consumo en recepción** que la familia SX126X y posteriores. En un nodo solar, que pasa el 99 % del tiempo escuchando, esto se traduce directamente en más batería y más panel.
 * **Menor sensibilidad** y menor potencia máxima de chip que las generaciones posteriores.
 * La mayoría de módulos usan **cristal (XTAL) en lugar de TCXO**. Dentro de una caja al sol, los cambios de temperatura hacen derivar la frecuencia, algo especialmente problemático con **presets de banda estrecha como SFNarrow**, que es el que usamos en la malla.
-* **Incompatibilidades con mallas**: Incompatibles con los Spreading Factenors 5 y 6, y en algunos chips tambien son incompatibles con el ancho de banda de 62.5kHz que usamos en SFNarrow.
+* **Incompatibilidades con mallas**: Incompatibles con los Spreading Factors (SF) 5 y 6, y en algunos chips tambien son incompatibles con el ancho de banda de 62.5kHz que usamos en SFNarrow.
 
 👉 **No los uses en nodos solares.**
 
