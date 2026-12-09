@@ -20,19 +20,29 @@ En este artículo te contamos **qué módulos consideramos ya obsoletos para nod
 
 ---
 
-## 🚦 Resumen rápido
+##  Resumen rápido
+
+### Módulos para DIY
 
 | Estado | Módulo | Chip | Recomendación |
 | :--- | :--- | :--- | :--- |
-| 🔴 **Obsoleto** | **Heltec HT-RA62** | SX1262 | No usar en nodos solares nuevos |
 | 🔴 **Obsoleto** | **Módulos SX127X** (RA-01, RA-02, RFM95…) | SX1276 / SX1278 | No usar en nodos solares |
+| 🔴 **No recomendado** | **Heltec HT-RA62** | SX1262 | No usar en nodos solares nuevos |
 | 🔴 **No recomendado** | **Ebyte E22 sin filtrar** (E22-900M30S, E22-900M22S…) | SX1262 + PA/LNA | No usar sin filtro externo |
-| 🟡 **Transición** | **Ebyte E22P** (E22P-868M30S) | SX1262 + PA/LNA + filtro SAW | Válido, pero ir reduciendo su uso |
+| 🟡 **Transición** | **Ebyte E22P** (E22P-868M30S) | SX1262 + PA/LNA + doble filtro SAW | Válido, pero ir reduciendo su uso |
 | 🟢 **Recomendado** | **Ebyte E80** (preferiblemente **E80-900M2212S, LR2021**) | LR2021 / LR1121 | Opción preferente |
 | 🟢 **Recomendado** | **G-NiceRF LoRa2021** | LR2021 | Opción preferente |
 
----
+### Módulos comerciales
 
+| Estado | Módulo | Chip | Recomendación |
+| :--- | :--- | :--- | :--- |
+| 🔴 **No recomendado** | **Heltec V3 y V4** | SX1262 | Mismos problemas del HT-RA62 y mayor consumo |
+| 🟢 **Recomendado** | **RAK 1W (Kit RAK-3401=** | SX1262 + PA/LNA + filtro SAW | Menor consumo que los DIY E22P, aunque mayor precio, recomendable usar con un MPPT distinto del que incorpora. |
+
+
+---
+ 
 ## 🔴 Lo que dejamos de recomendar
 
 ### Heltec HT-RA62
@@ -52,6 +62,7 @@ Los SX127X (RA-01, RA-02, RFM95, las placas antiguas tipo T-Beam/TTGO v1…) son
 * **Mayor consumo en recepción** que la familia SX126X y posteriores. En un nodo solar, que pasa el 99 % del tiempo escuchando, esto se traduce directamente en más batería y más panel.
 * **Menor sensibilidad** y menor potencia máxima de chip que las generaciones posteriores.
 * La mayoría de módulos usan **cristal (XTAL) en lugar de TCXO**. Dentro de una caja al sol, los cambios de temperatura hacen derivar la frecuencia, algo especialmente problemático con **presets de banda estrecha como SFNarrow**, que es el que usamos en la malla.
+* **Incompatibilidades con mallas**: Incompatibles con los Spreading Factenors 5 y 6, y en algunos chips tambien son incompatibles con el ancho de banda de 62.5kHz que usamos en SFNarrow.
 
 👉 **No los uses en nodos solares.**
 
@@ -70,7 +81,7 @@ Si ya tienes un E22 sin filtrar instalado, la solución es añadir un **filtro S
 
 ## 🟡 En transición: Ebyte E22P
 
-El **E22P-868M30S** es la evolución del E22: mantiene PA y LNA y **añade filtrado SAW** en el front-end, lo que resuelve en buena parte los problemas de saturación del E22 clásico. Ha sido nuestra recomendación durante este último año y **sigue siendo una opción válida**.
+El **E22P-868M30S** es la evolución del E22: mantiene PA y LNA y **añade filtrado SAW** en el front-end, lo que resuelve en buena parte los problemas de saturación del E22 clásico. Ha sido nuestra recomendación durante este último año y **sigue siendo una opción perfectamente válida**.
 
 Aun así, recomendamos **ir reduciendo su uso** en favor de la nueva generación:
 
@@ -84,6 +95,19 @@ Si tienes E22P en el cajón, úsalos sin problema; si vas a comprar, **mira prim
 
 ## 🟢 Lo que recomendamos: la nueva generación
 
+### G-NiceRF LoRa2021
+
+El **LoRa2021** de G-NiceRF es otro módulo SPI basado en el **LR2021**:
+
+* Cobertura **multibanda**: sub-GHz, 2.4 GHz y banda S.
+* Sensibilidad anunciada de hasta **-142 dBm** y consumo en reposo de **~2 µA**.
+* Formato compacto: **19,72 × 15 mm**, paso de pines de 1,2 mm.
+* Existe también la variante **LoRa2021F33-2G4** de alta potencia (2 W), pensada para otros usos (433MHz): recuerda que en Europa los límites legales en 868 MHz y 2.4 GHz son muy inferiores, así que **configura siempre la potencia dentro de la normativa**. **Al igual que en los DIY con E22P, el firmware no considera la ganancia del PA por lo que hay que ajustar manualmente.**
+
+:::info Soporte en firmware
+El LR2021 es un chip muy reciente. RadioLib ya lo soporta y el soporte en Meshtastic está en desarrollo/integración progresiva. Antes de montar un nodo de infraestructura, **comprueba que la versión de firmware que vas a usar incluye soporte para tu módulo y tu placa**, muy recomendable para estos chips usar versión 2.8 o superior,  o pregunta en el grupo de la comunidad.
+:::
+
 ### Ebyte E80 (preferiblemente versión LR2021)
 
 La familia **E80** de Ebyte tiene dos variantes que conviene no confundir:
@@ -95,18 +119,6 @@ La familia **E80** de Ebyte tiene dos variantes que conviene no confundir:
 
 Ambos son **dual-band**: un mismo módulo puede trabajar en 868 MHz y en 2.4 GHz, lo que encaja perfectamente con la [nueva malla de 2.4 GHz](./2026-09-25-nueva-malla-2G4.md). La versión **LR2021** es la que recomendamos por ser la más reciente: mejor sensibilidad, menor consumo en recepción y compatibilidad con más modulaciones (FLRC, FSK, LR-FHSS…).
 
-### G-NiceRF LoRa2021
-
-El **LoRa2021** de G-NiceRF es otro módulo SPI basado en el **LR2021**:
-
-* Cobertura **multibanda**: sub-GHz, 2.4 GHz y banda S.
-* Sensibilidad anunciada de hasta **-142 dBm** y consumo en reposo de **~2 µA**.
-* Formato compacto: **19,72 × 15 mm**, paso de pines de 1,2 mm.
-* Existe también la variante **LoRa2021F33-2G4** de alta potencia (2 W), pensada para otros usos: recuerda que en Europa los límites legales en 868 MHz y 2.4 GHz son muy inferiores, así que **configura siempre la potencia dentro de la normativa**.
-
-:::info Soporte en firmware
-El LR2021 es un chip muy reciente. RadioLib ya lo soporta y el soporte en Meshtastic está en desarrollo/integración progresiva. Antes de montar un nodo de infraestructura, **comprueba que la versión de firmware que vas a usar incluye soporte para tu módulo y tu placa**, o pregunta en el grupo de la comunidad.
-:::
 
 ### ¿Por qué apostar por el LR2021?
 
