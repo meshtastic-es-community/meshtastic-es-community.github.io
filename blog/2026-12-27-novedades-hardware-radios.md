@@ -137,9 +137,10 @@ Estas son las PCBs de nuestra [página de PCBs de la comunidad](/docs/pcbs-comun
 | PCB | HT-RA62 / RA-01SH | E22 | E22P | E80 | LoRa2021 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | [xiaoWa_pcb](https://github.com/gargomoma/xiaoWa_pcb) | ❌ | ✅ | ✅ | ✅ | ❓ |
-| [Albatastic PRO](https://github.com/EmilioAL-Git/PCB-Albatastic-PRO) | ✅ | ✅ | ✅ | ✅ | ❓ |
-| [Albatastic Compact](https://github.com/sqtactical/Albatastic_Node) | ✅ | ✅ | ✅ | ✅ (según versión) | ❓ |
-| [Albatastic Micro](https://github.com/sqtactical/PCB-Albatastic-micro) | ❌ | ✅ | ✅ | ❓ | ❓ |
+| [Albatastic PRO](https://github.com/EmilioAL-Git/PCB-Albatastic-PRO) | ✅ | ✅ | ✅ | ✅ | ❌ |
+| [Albatastic Compact](https://github.com/sqtactical/Albatastic_Node) | ✅ | ✅ | ✅ | ✅ (según versión) | ✅ (según versión) |
+| [Albatastic Micro](https://github.com/sqtactical/PCB-Albatastic-micro) | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [Albatastic Scout](https://github.com/sqtactical/Albatastic-Scout) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [AlbaPipe](https://github.com/miguelleonmanzano/Albapipe-Meshtastic-Node) | ❌ | ✅ | ✅ | ❌ | ❌ |
 | [Pico2_W5500_E22](https://github.com/cvaldess/Pico2_W5500_E22) | ❌ | ✅ | ❓ | ❌ | ❌ |
 | [FakeTec](https://github.com/gargomoma/fakeTec_pcb) | ✅ | ❌ | ❌ | ❌ | ❌ |
