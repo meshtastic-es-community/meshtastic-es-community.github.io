@@ -102,7 +102,7 @@ Animamos a todo el mundo de estas zonas que este en MediumFast a pasarse a los a
 - _Coding Rate_: `5`
 - _Frequency slot_: `4`
 - _Frequency override_: `869.618`
-- [Enlace al QR de configuración](/docs/generador-configuracion?preset=SFNarrow+-+Prueba+SF6)
+- [Enlace al QR de configuración](/docs/generador-configuracion?preset=NarrowPlus) (en el generador, tanto el _preset_ como el canal se llaman ahora `NarrowPlus`)
 
 
 :::info
