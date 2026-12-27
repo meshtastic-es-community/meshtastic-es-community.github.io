@@ -102,7 +102,7 @@ El **LoRa2021** de G-NiceRF es otro módulo SPI basado en el **LR2021**:
 * Cobertura **multibanda**: sub-GHz, 2.4 GHz y banda S.
 * Sensibilidad anunciada de hasta **-142 dBm** y consumo en reposo de **~2 µA**.
 * Formato compacto: **19,72 × 15 mm**, paso de pines de 1,2 mm.
-* Existe también la variante **LoRa2021F33-2G4** de alta potencia (2 W), pensada para otros usos (433MHz): recuerda que en Europa los límites legales en 868 MHz y 2.4 GHz son muy inferiores, así que **configura siempre la potencia dentro de la normativa**. **Al igual que en los DIY con E22P, el firmware no considera la ganancia del PA por lo que hay que ajustar manualmente.**
+* Existe también la variante **LoRa2021F33-2G4** de alta potencia (2 W en 433, y 1W en 868), pensada para otros usos (banda 70cm radioaficionados): recuerda que en Europa los límites legales en 868 MHz y 2.4 GHz son muy inferiores, así que **configura siempre la potencia dentro de la normativa**. **Al igual que en los DIY con E22P, el firmware no considera la ganancia del PA por lo que hay que ajustar manualmente.**
 
 :::info Soporte en firmware
 El LR2021 es un chip muy reciente. RadioLib ya lo soporta y el soporte en Meshtastic está en desarrollo/integración progresiva. Antes de montar un nodo de infraestructura, **comprueba que la versión de firmware que vas a usar incluye soporte para tu módulo y tu placa**, muy recomendable para estos chips usar versión 2.8 o superior,  o pregunta en el grupo de la comunidad.
@@ -123,9 +123,9 @@ Ambos son **dual-band**: un mismo módulo puede trabajar en 868 MHz y en 2.4 GHz
 ### ¿Por qué apostar por el LR2021?
 
 * **Menor consumo en recepción** → baterías y paneles más pequeños para el mismo nodo solar.
-* **TCXO integrado** → estabilidad de frecuencia con los cambios de temperatura, clave para presets estrechos como SFNarrow.
+* **TCXO integrado en los chips recomendados** → estabilidad de frecuencia con los cambios de temperatura, clave para presets estrechos como SFNarrow.
 * **Dual-band** → el mismo hardware sirve para 868 MHz y 2.4 GHz.
-* **Más modulaciones** → útil si quieres experimentar con Reticulum, FLRC o enlaces punto a punto de alta velocidad.
+* **Más modulaciones** → útil si quieres experimentar con Reticulum, FLRC o enlaces punto a punto de alta velocidad, o experimentar con Z-Wave/ADS-B/etc.
 * **Futuro**: es la plataforma sobre la que los fabricantes están sacando sus nuevos productos.
 
 ---
