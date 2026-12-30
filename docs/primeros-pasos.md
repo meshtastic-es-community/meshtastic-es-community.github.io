@@ -8,23 +8,19 @@ Para comenzar con Meshtastic, necesitarás al menos un dispositivo compatible co
 
 | Dispositivo | MCU | Descripción | Precio aproximado | WiFi |
 |-------------|-----|-------------|-------------------|:----:|
-| Heltec V3 | ESP32-S3 | Económico y fácil de usar, ideal para conectarlo con tu teléfono. | 20–30 € | ✅ |
-| SenseCAP T1000-E | nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP65) y batería de 700 mAh. Ideal para excursionistas. | 40 € | ❌ |
+| SenseCAP Mesh Tracker X1| nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP65), chip de cuarta generacion LR2021. Ideal para excursionistas y nodo móvil en general. | 60-70 € | ❌ |
+| SenseCAP T1000-E | nRF52840 | Version antigua del X1, suele ser un poco mas barato, tiene chip mas antiguo y menos bateria, aunque sigue siendo un clasico. | 40-50 € | ❌ |
 | Seed Xiao nRF52 | nRF52840 | Compacto, bajo consumo. | 20 € | ❌ |
 | Seed Xiao ESP32-S3 | ESP32-S3 | Compacto, con WiFi. | 20 € | ✅ |
-| Heltec V4 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia (necesario ponerle filtro). | 20–30 € | ✅ |
-| LILYGO T-Beam Supreme* | ESP32-S3 | Incluye GPS, recomendado para quienes buscan compartir su ubicación. | 30–40 € | ✅ |
-| LILYGO T-Echo | ESP32-PICO-D4 | Compacto, con GPS integrado y bajo consumo, considerado «plug-and-play». | 50–60 € | ✅ |
-| RAK WisBlock | nRF52840 | Muy bajo consumo, ideal para nodos solares o para una larga duración de batería. | 60–80 € | ❌ |
-| T-Deck | ESP32-S3 | Similar a una BlackBerry.<br/>⚠️No recomendados como primer dispositivo. | 70–90 € | ✅ |
+| Heltec V4.3 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia (necesario ponerle filtro). | 20–30 € | ✅ |
+| RAK 3401 1W | nRF52840 | Muy bajo consumo, ideal para nodos solares que no requieran soldar | 60 € | ❌ |
 | Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | 15–20 € | 🤷** |
 
-\* No confundir con el T-Beam clásico (que usa ESP32 y SX1276), no recomendamos esa versión.
-
-** En las opciones DIY, depende del chip que compres. Si usas un ESP32 (lo más común para "FakeTec"), tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
+** En las opciones DIY, depende del chip que compres. Si usas un ESP32, tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
 
 **Recomendación**:
-* El Heltec V3, el Seed Xiao nRF52 o el SenseCAP T1000-E son excelentes por su facilidad de uso y precio.
+* Para nodos DIY dentro de lo posible recomendamos opciones con chips LR2021, o en su defecto Ebyte E22P-868M30S.
+* Para nodos portatiles comerciales, el X1 y el T1000E son excelentes por su facilidad de uso y precio.
 * No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz.
 * Compra al menos dos dispositivos para probar la comunicación, ya que Meshtastic requiere múltiples nodos.
 
