@@ -8,20 +8,20 @@ Para comenzar con Meshtastic, necesitarás al menos un dispositivo compatible co
 
 | Dispositivo | MCU | Descripción | Precio aproximado | WiFi |
 |-------------|-----|-------------|-------------------|:----:|
-| SenseCAP Mesh Tracker X1| nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP65), chip de cuarta generacion LR2021. Ideal para excursionistas y nodo móvil en general. | 60-70 € | ❌ |
+| SenseCAP Mesh Tracker X1| nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP66), chip de cuarta generacion LR2021. Ideal para excursionistas y nodo móvil en general. | 60-70 € | ❌ |
 | SenseCAP T1000-E | nRF52840 | Version antigua del X1, suele ser un poco mas barato, tiene chip mas antiguo y menos bateria, aunque sigue siendo un clasico. | 40-50 € | ❌ |
 | Seed Xiao nRF52 | nRF52840 | Compacto, bajo consumo. | 20 € | ❌ |
 | Seed Xiao ESP32-S3 | ESP32-S3 | Compacto, con WiFi. | 20 € | ✅ |
-| Heltec V4.3 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia (necesario ponerle filtro). | 20–30 € | ✅ |
+| Heltec V4.3 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia y LNA configurable. | 30-40 € | ✅ |
 | RAK 3401 1W | nRF52840 | Muy bajo consumo, ideal para nodos solares que no requieran soldar | 60 € | ❌ |
-| Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | 15–20 € | 🤷** |
+| Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | 20–50 € | 🤷** |
 
 ** En las opciones DIY, depende del chip que compres. Si usas un ESP32, tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
 
 **Recomendación**:
 * Para nodos DIY dentro de lo posible recomendamos opciones con chips LR2021, o en su defecto Ebyte E22P-868M30S.
 * Para nodos portatiles comerciales, el X1 y el T1000E son excelentes por su facilidad de uso y precio.
-* No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz.
+* No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz. Algunos nodos venden versiones especificas para 433MHz o 915MHz que no sirven para nuestra malla.
 * Compra al menos dos dispositivos para probar la comunicación, ya que Meshtastic requiere múltiples nodos.
 
 
