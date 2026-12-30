@@ -6,28 +6,77 @@ sidebar_position: 2
 
 Para comenzar con Meshtastic, necesitarás al menos un dispositivo compatible con LoRa. Aquí tienes algunas opciones populares para principiantes, con precios aproximados (pueden variar según el proveedor, aunque lo más típico es comprar en AliExpress):
 
-| Dispositivo | MCU | Descripción | Precio aproximado | WiFi |
-|-------------|-----|-------------|-------------------|:----:|
-| Heltec V3 | ESP32-S3 | Económico y fácil de usar, ideal para conectarlo con tu teléfono. | 20–30 € | ✅ |
-| SenseCAP T1000-E | nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP65) y batería de 700 mAh. Ideal para excursionistas. | 40 € | ❌ |
-| Seed Xiao nRF52 | nRF52840 | Compacto, bajo consumo. | 20 € | ❌ |
-| Seed Xiao ESP32-S3 | ESP32-S3 | Compacto, con WiFi. | 20 € | ✅ |
-| Heltec V4 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia (necesario ponerle filtro). | 20–30 € | ✅ |
-| LILYGO T-Beam Supreme* | ESP32-S3 | Incluye GPS, recomendado para quienes buscan compartir su ubicación. | 30–40 € | ✅ |
-| LILYGO T-Echo | ESP32-PICO-D4 | Compacto, con GPS integrado y bajo consumo, considerado «plug-and-play». | 50–60 € | ✅ |
-| RAK WisBlock | nRF52840 | Muy bajo consumo, ideal para nodos solares o para una larga duración de batería. | 60–80 € | ❌ |
-| T-Deck | ESP32-S3 | Similar a una BlackBerry.<br/>⚠️No recomendados como primer dispositivo. | 70–90 € | ✅ |
-| Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | 15–20 € | 🤷** |
+### Nodos portátiles
 
-\* No confundir con el T-Beam clásico (que usa ESP32 y SX1276), no recomendamos esa versión.
+Para llevar encima: excursiones, coche o nodo móvil en general.
 
-** En las opciones DIY, depende del chip que compres. Si usas un ESP32 (lo más común para "FakeTec"), tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
+| Dispositivo | MCU | Descripción | Precio aproximado | DIY | WiFi |
+|-------------|-----|-------------|-------------------|:---:|:----:|
+| SenseCAP Mesh Tracker X1 | nRF52840 | Compacto, bajo consumo, con GPS, resistencia al agua (IP66), chip de cuarta generacion LR2021. Ideal para excursionistas y nodo móvil en general. | 60-70 € | ❌ No | ❌ |
+| SenseCAP T1000-E | nRF52840 | Version antigua del X1, suele ser un poco mas barato, tiene chip mas antiguo y menos bateria, aunque sigue siendo un clasico. | 40-50 € | ❌ No | ❌ |
+| Seeed Wio Tracker L1 Pro | nRF52840 | Con pantalla OLED de 1,3", joystick, GPS y batería de 2000 mAh. | 45-55 € | ❌ No | ❌ |
+| Heltec MeshPocket V2 | nRF52840 | Batería externa de 10.000 mAh para el móvil (Qi2) con nodo, pantalla a color y GPS. | 90-100 € | ❌ No | ❌ |
+| LILYGO T-Deck / T-Deck Plus | ESP32-S3 | Similar a una BlackBerry, con teclado y pantalla (el Plus incluye GPS y batería).<br/>⚠️No recomendado como primer dispositivo. | 70–90 € | ❌ No | ✅ |
+| Heltec T114 | nRF52840 | Placa de bajo consumo; añade batería y carcasa a tu gusto. | 30-45 € | 🧩 Kit | ❌ |
+| Seeed Xiao nRF52 + Wio-SX1262 | nRF52840 | Muy pequeño, para un nodo de bolsillo a tu medida (batería y carcasa aparte). | 15-25 € | 🔧 Sí | ❌ |
+| FakeTec portátil | nRF52840 | Placa ProMicro más módulo LoRa, con batería y carcasa impresa en 3D. | 20–50 € | 🔧 Sí | ❌ |
+
+### Nodos fijos (solares o enchufados)
+
+Para dejar instalados en casa, en una ventana, en el tejado o en el monte.
+
+| Dispositivo | MCU | Descripción | Alimentación | Precio aproximado | DIY | WiFi |
+|-------------|-----|-------------|:------------:|-------------------|:---:|:----:|
+| RAK 3401 1W | nRF52840 | Muy bajo consumo, ideal para nodos solares que no requieran soldar | ☀️ Solar | 60 € | 🧩 Kit | ❌ |
+| Seed Xiao nRF52 | nRF52840 | Compacto, bajo consumo. | ☀️ Solar | 20 € | 🔧 Sí | ❌ |
+| Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | ☀️ Solar | 20–50 € | 🔧 Sí | 🤷** |
+| Heltec V4.3 | ESP32-S3 | Versión más moderna del V3 con amplificador de potencia y LNA configurable. | 🔌 Enchufado | 30-40 € | 🧩 Kit | ✅ |
+| Seed Xiao ESP32-S3 | ESP32-S3 | Compacto, con WiFi. | 🔌 Enchufado | 20 € | 🔧 Sí | ✅ |
+
+🤷** En las opciones DIY (hazlo tu mismo), depende del chip que compres. Si usas un ESP32, tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
 
 **Recomendación**:
-* El Heltec V3, el Seed Xiao nRF52 o el SenseCAP T1000-E son excelentes por su facilidad de uso y precio.
-* No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz.
+* **Portátiles:** el X1 y el T1000E son excelentes por su facilidad de uso y precio.
+* **Fijos solares:** mejor con nRF52 por su bajo consumo.
+* **Fijos enchufados:** un ESP32-S3 es buena opción si quieres WiFi.
+* **DIY:** dentro de lo posible recomendamos opciones con chips LR2021, o en su defecto Ebyte E22P-868M30S.
+* No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz. Algunos nodos venden versiones especificas para 433MHz o 915MHz que no sirven para nuestra malla.
 * Compra al menos dos dispositivos para probar la comunicación, ya que Meshtastic requiere múltiples nodos.
 
+### ¿Qué significa DIY?
+
+**DIY** son las siglas de *Do It Yourself* («hazlo tú mismo»): en lugar de comprar un aparato terminado, lo montas tú juntando una placa, la radio LoRa, la antena, la batería y la carcasa. En las tablas verás:
+
+- ❌ **No:** viene montado, listo para flashear o usar.
+- 🧩 **Kit:** piezas que encajan o se conectan, normalmente sin soldar. La batería o la carcasa pueden ir aparte.
+- 🔧 **Sí:** lo montas tú y es posible que tengas que soldar.
+
+¡Y hay muchísimo para montárselo uno mismo! Placas (PCBs) como la FakeTec, las Albatastic o las Seeed Xiao (que necesitan un módulo LoRa aparte), módulos de radio, carcasas para imprimir en 3D, kits solares… Suele salir más barato, puedes adaptarlo justo a lo que necesitas y se aprende mucho. Si te animas, pregunta en la comunidad.
+
+:::danger
+**Potencia máxima legal en 868 MHz**
+
+En España, en la banda 869,4–869,65 MHz (la que usa nuestra malla) el límite es de **500 mW p.r.a. (27 dBm)**, con un ciclo de trabajo máximo del 10 %. La p.r.a. **incluye la antena**, no solo la potencia del equipo:
+
+`potencia del equipo (dBm) + ganancia de la antena (dBi) − 2,15 − pérdidas de cable (dB) ≤ 27`
+
+Por ejemplo, sin contar pérdidas, con una antena de 5 dBi el equipo no debe emitir más de unos 24 dBm.
+
+Ojo con los equipos con amplificador (Heltec V4.3, RAK 3401 1W y algunos módulos DIY): pueden superar el límite, y la potencia que ajustas puede no coincidir con la que realmente sale. Compruébalo antes de dejar el nodo funcionando.
+:::
+
+### Hardware antiguo o no recomendado
+
+Estos dispositivos ya no están en nuestra lista principal. Si ya tienes uno, en general puedes seguir usándolo, pero para una compra nueva hay opciones mejores.
+
+| Dispositivo | MCU | Por qué no lo recomendamos | Alternativa |
+|-------------|-----|----------------------------|-------------|
+| Heltec V3 | ESP32-S3 | Generación anterior, sustituida por el V4.3. Consume bastante más que un nodo nRF52. | Heltec V4.3 |
+| Heltec V4 (anterior al V4.3) | ESP32-S3 | El LNA no es configurable como en el V4.3 y necesita filtro. | Heltec V4.3 |
+| LILYGO T-Beam clásico | ESP32 | Monta el chip de radio SX1276, antiguo y con peor rendimiento. | SenseCAP X1 o T1000-E |
+| LILYGO T-Beam Supreme | ESP32-S3 | Más voluminoso y con más consumo que los trackers con nRF52. | SenseCAP X1 o T1000-E |
+| LILYGO T-Echo | nRF52840 | Por precio, hay opciones con GPS más interesantes, como el X1 con chip LR2021. | SenseCAP X1 |
+| RAK WisBlock (RAK4631) | nRF52840 | No está obsoleto, pero para nodos solares sin soldar preferimos el kit de 1 W. | RAK 3401 1W |
 
 **Dónde comprar**: Puedes adquirir dispositivos en sitios como AliExpress o Amazon.
 
