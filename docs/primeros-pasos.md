@@ -16,7 +16,7 @@ Para comenzar con Meshtastic, necesitarás al menos un dispositivo compatible co
 | RAK 3401 1W | nRF52840 | Muy bajo consumo, ideal para nodos solares que no requieran soldar | 60 € | ❌ |
 | Opciones DIY (como la «FakeTec») | ESP32 / nRF52** | Puedes construir tu propio dispositivo con un chip de bajo consumo, ideal para nodos solares. | 20–50 € | 🤷** |
 
-** En las opciones DIY, depende del chip que compres. Si usas un ESP32, tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
+** En las opciones DIY (hazlo tu mismo), depende del chip que compres. Si usas un ESP32, tendrá WiFi. Si optas por un nRF52 para ahorro de batería, no lo tendrá.
 
 **Recomendación**:
 * Para nodos DIY dentro de lo posible recomendamos opciones con chips LR2021, o en su defecto Ebyte E22P-868M30S.
@@ -24,6 +24,20 @@ Para comenzar con Meshtastic, necesitarás al menos un dispositivo compatible co
 * No compres radios con SX1276, y revisa la frecuencia usamos 868 MHz. Algunos nodos venden versiones especificas para 433MHz o 915MHz que no sirven para nuestra malla.
 * Compra al menos dos dispositivos para probar la comunicación, ya que Meshtastic requiere múltiples nodos.
 
+
+### Hardware antiguo o no recomendado
+
+Estos dispositivos ya no están en nuestra lista principal. Si ya tienes uno, en general puedes seguir usándolo, pero para una compra nueva hay opciones mejores.
+
+| Dispositivo | MCU | Por qué no lo recomendamos | Alternativa |
+|-------------|-----|----------------------------|-------------|
+| Heltec V3 | ESP32-S3 | Generación anterior, sustituida por el V4.3. Consume bastante más que un nodo nRF52. | Heltec V4.3 |
+| Heltec V4 (anterior al V4.3) | ESP32-S3 | El LNA no es configurable como en el V4.3 y necesita filtro. | Heltec V4.3 |
+| LILYGO T-Beam clásico | ESP32 | Monta el chip de radio SX1276, antiguo y con peor rendimiento. | SenseCAP X1 o T1000-E |
+| LILYGO T-Beam Supreme | ESP32-S3 | Más voluminoso y con más consumo que los trackers con nRF52. | SenseCAP X1 o T1000-E |
+| LILYGO T-Echo | nRF52840 | Por precio, hay opciones con GPS más interesantes, como el X1 con chip LR2021. | SenseCAP X1 |
+| RAK WisBlock (RAK4631) | nRF52840 | No está obsoleto, pero para nodos solares sin soldar preferimos el kit de 1 W. | RAK 3401 1W |
+| T-Deck | ESP32-S3 | Caro, con más consumo y poco indicado como primer dispositivo. | Cualquiera de la lista principal |
 
 **Dónde comprar**: Puedes adquirir dispositivos en sitios como AliExpress o Amazon.
 
